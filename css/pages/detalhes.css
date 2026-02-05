@@ -1,0 +1,496 @@
+/* Contêiner que controla o tamanho e centraliza o carrossel */
+.carousel-container {
+    max-width: 750px; /* Define a largura máxima do carrossel. Altere este valor como quiser! */
+    margin: 2rem auto;  /* 2rem de espaço em cima/baixo e 'auto' para centralizar horizontalmente */
+}
+
+/* Ajustes na altura e aparência do carrossel */
+.carousel-inner {
+    /* Comente ou apague a linha da altura fixa */
+    /* height: 500px; */ 
+
+    /* Adicione a linha de proporção */
+    aspect-ratio: 4 / 3; /* <<-- MANTÉM A PROPORÇÃO WIDESCREEN. Pode testar 4/3 também. */
+    
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.carousel-indicators {
+    position: absolute;  /* "Levanta" os indicadores do fluxo normal da página */
+    bottom: 80px;        /* Posiciona 20px ACIMA da borda de baixo do carrossel */
+    margin-bottom: 0;    /* ESSENCIAL: REMOVE a margem externa que estava criando o espaço extra */
+}
+
+/* Garante que as imagens preencham o espaço sem distorcer */
+.carousel-item img {
+    height: 100%; /* Força a imagem a ter a mesma altura do contêiner */
+    width: 100%;
+    object-fit: cover; /* ESSENCIAL: Redimensiona a imagem para cobrir a área sem esmagá-la */
+    object-position: center; /* Tenta manter o centro da imagem visível */
+}
+
+/* ============================================= */
+/* ESTILOS DA SEÇÃO DE INFO PRINCIPAL            */
+/* ============================================= */
+.info-principal {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* Coluna de texto (2/3) e coluna de mapa (1/3) */
+    gap: 2rem;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+}
+
+.info-texto h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.info-texto .descricao {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.info-texto ul {
+    list-style: none; /* Remove as bolinhas da lista */
+    padding: 0;
+}
+
+.info-texto ul li {
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+}
+
+/* --- Estilos para o Contêiner do Mapa --- */
+.info-mapa #mapaDetalhes { /* ou .info-mapa .mapa-restaurante */
+    width: 100%;
+    height: 350px; /* Altura fixa para o mapa. Ajuste conforme sua preferência! */
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    background-color: #e0e0e0; /* Cor de fundo para caso o mapa demore a carregar */
+}
+
+
+/* ============================================= */
+/* ESTILOS DA SEÇÃO DE CARDÁPIO                  */
+/* ============================================= */
+.menu {
+    margin-top: 3rem;
+}
+
+.menu h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.menu-categoria {
+    margin-bottom: 2rem;
+    border: 1px solid #eee;
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.menu-categoria h3 {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.menu-categoria ul {
+    list-style: none;
+    padding: 0;
+}
+
+.menu-categoria li {
+    display: flex;
+    justify-content: space-between; /* Mágica do Flexbox: joga o nome para um lado e o preço para o outro */
+    flex-wrap: wrap; /* Permite que a descrição quebre a linha */
+    margin-bottom: 1.5rem;
+}
+
+.menu .item-nome {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.menu .item-preco {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+
+.menu .item-descricao {
+    width: 100%; /* Faz a descrição ocupar a linha inteira abaixo do nome/preço */
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 0.3rem;
+}
+
+/* ============================================= */
+/* ESTILOS DA SEÇÃO DE AVALIAÇÕES                */
+/* ============================================= */
+.avaliacoes {
+    margin-top: 3rem;
+    padding: 2rem;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+}
+
+.avaliacoes h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+}
+
+.resumo-avaliacoes {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.resumo-avaliacoes .nota-geral {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.resumo-avaliacoes .estrelas {
+    font-size: 1.5rem;
+    color: #FFC107;
+}
+
+.comentario {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    margin-bottom: 1.5rem;
+}
+
+.comentario h4 {
+    margin-bottom: 0.5rem;
+}
+
+.comentario .estrelas-comentario {
+    color: #FFC107;
+    margin-bottom: 0.8rem;
+    display: block; /* Para que a margem funcione */
+}
+
+
+
+/* --- Estilos para o Botão de Avaliação --- */
+.btn-avaliar {
+    display: inline-block; /* Permite definir padding e margem e mantém largura de conteúdo */
+    background-color: var(--primary-color); /* Sua cor principal */
+    color: white; /* Texto branco */
+    font-size: 1.1rem; /* Tamanho da fonte um pouco maior */
+    font-weight: 600; /* Negrito */
+    padding: 12px 25px; /* Espaçamento interno (altura x largura) */
+    border-radius: 8px; /* Cantos arredondados */
+    text-decoration: none; /* Remove sublinhado */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Efeito suave no hover */
+    margin-top: 1.5rem; /* Espaço acima do botão, se estiver abaixo do título */
+    margin-bottom: 2rem; /* Espaço abaixo do botão */
+    border: none; /* Remove qualquer borda padrão */
+    cursor: pointer; /* Indica que é clicável */
+    
+    /* Para centralizar o botão se ele for um bloco */
+    margin-left: auto;
+    margin-right: auto;
+    display: block; /* Para que margin: auto funcione */
+    max-width: fit-content; /* Para que não ocupe 100% da largura */
+}
+
+.btn-avaliar:hover {
+    background-color: #e55c42; /* Um tom um pouco mais escuro no hover */
+    transform: translateY(-2px); /* Efeito sutil de levantar */
+}
+
+/* Se você quiser o botão ALINHADO À DIREITA da seção de avaliações */
+/*
+.avaliacoes {
+    position: relative; // Necessário para posicionar o botão absolutamente
+}
+.btn-avaliar {
+    position: absolute;
+    top: 2rem; // Ajuste a posição vertical
+    right: 2rem; // Ajuste a posição horizontal
+    margin: 0; // Remove margens desnecessárias
+    display: inline-block; // Retorna para inline-block
+}
+*/
+/* --- Estilos para a Seção "Nossas especialidades" --- */
+.about-section {
+    padding: 3rem 0; /* Espaçamento interno em cima e embaixo */
+    text-align: center; /* Centraliza o título */
+}
+
+.about-section h2 {
+    font-size: 2.2rem;
+    color: var(--primary-color); /* Ou a cor que você usa para títulos */
+    margin-bottom: 2.5rem; /* Espaço abaixo do título */
+    font-weight: 700;
+}
+
+.about-items {
+    display: grid; /* Ativa o CSS Grid */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 3 colunas flexíveis */
+    gap: 1.5rem; /* Espaçamento entre os itens */
+    max-width: 900px; /* Largura máxima para centralizar os 3 itens */
+    margin: 0 auto; /* Centraliza o grid */
+    padding: 0 1rem; /* Padding horizontal para telas menores */
+}
+
+.about-item {
+    display: flex;
+    flex-direction: column; /* Organiza imagem e texto em coluna */
+    align-items: center; /* Centraliza o conteúdo horizontalmente */
+    text-decoration: none; /* Remove sublinhado do link */
+    color: inherit; /* Mantém a cor do texto padrão */
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden; /* Garante que a imagem com border-radius funcione */
+}
+
+.about-item:hover {
+    transform: translateY(-5px); /* Efeito de "levantar" no hover */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.about-item img {
+    width: 100%; /* Imagem ocupa toda a largura do item */
+    height: 180px; /* Altura fixa para as imagens */
+    object-fit: cover; /* Recorta a imagem para preencher o espaço sem distorcer */
+    border-top-left-radius: 12px; /* Arredonda as bordas superiores */
+    border-top-right-radius: 12px;
+}
+
+.about-item span {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-color); /* Ou uma cor de texto que você já use */
+    padding: 1rem 0; /* Espaçamento interno para o texto */
+    display: block; /* Garante que o padding funcione */
+}
+
+@media (max-width: 992px) {
+    .container-restaurantes {
+        grid-template-columns: 1fr; /* Uma única coluna para mobile */
+        gap: 1.5rem; /* Espaçamento entre os elementos empilhados */
+    }
+
+    .filtros {
+        position: static; /* Remove sticky em telas menores */
+        top: auto;
+    }
+
+    .lista-resultados h1 {
+        text-align: center; /* Centraliza o título em telas menores */
+        padding-left: 0;
+    }
+
+    .grid-restaurantes {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Ajusta o minmax para caber mais */
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-restaurantes {
+        grid-template-columns: 1fr; /* Um card por linha em telas muito pequenas */
+    }
+
+    .restaurant-card .card-content h3 {
+        font-size: 1.1rem; /* Ajusta tamanho do título do card */
+    }
+
+    .restaurant-card .card-info {
+        font-size: 0.85rem;
+        gap: 0.8rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .filtros h2 {
+        font-size: 1.8rem;
+    }
+    .filtros h3 {
+        font-size: 1rem;
+    }
+    .lista-resultados h1 {
+        font-size: 2rem;
+    }
+}
+
+/* ============================================= */
+/* ESTILOS ESPECÍFICOS PARA O FORMULÁRIO DE AVALIAÇÃO */
+/* ============================================= */
+
+.form-avaliacao-container {
+    background-color: #ffffff; /* Fundo branco para o formulário */
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08); /* Sombra suave para destacar */
+    margin-bottom: 2.5rem; /* Espaço abaixo do formulário */
+    max-width: 600px; /* Largura máxima para o formulário */
+    margin-left: auto; /* Centraliza o formulário */
+    margin-right: auto; /* Centraliza o formulário */
+}
+
+.form-avaliacao-container h4 {
+    font-size: 1.6rem;
+    color: var(--primary-color); /* Usa sua cor principal para o título */
+    margin-bottom: 1.5rem;
+    text-align: center; /* Centraliza o título do formulário */
+    font-weight: 600;
+}
+
+.form-avaliacao-container .form-group {
+    margin-bottom: 1.5rem; /* Espaçamento entre os campos do formulário */
+}
+
+.form-avaliacao-container label {
+    display: block; /* Cada label em uma nova linha */
+    font-weight: 600;
+    margin-bottom: 0.7rem; /* Espaço entre o label e o input/select */
+    color: #333; /* Cor mais escura para o texto do label */
+    font-size: 1.05rem;
+}
+
+.form-avaliacao-container select,
+.form-avaliacao-container textarea {
+    width: 100%; /* Ocupa 100% da largura do contêiner pai */
+    padding: 12px 15px;
+    border: 1px solid #ddd; /* Borda suave */
+    border-radius: 6px;
+    font-size: 1rem;
+    line-height: 1.5; /* Altura da linha para melhor leitura */
+    background-color: #fcfcfc; /* Um fundo levemente diferente para os campos */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Transição suave */
+    resize: vertical; /* Permite redimensionar o textarea apenas na vertical */
+}
+
+.form-avaliacao-container select:focus,
+.form-avaliacao-container textarea:focus {
+    border-color: var(--primary-color); /* Borda destaca na cor principal ao focar */
+    box-shadow: 0 0 0 0.2rem rgba(var(--primary-color-rgb), .25); /* Sombra de foco suave */
+    outline: none; /* Remove a borda de foco padrão do navegador */
+}
+
+/* Estilizando as opções do select (pode variar o suporte entre navegadores) */
+.form-avaliacao-container select option {
+    padding: 10px;
+}
+
+.form-avaliacao-container .btn {
+    /* Reutiliza os estilos do seu .btn-avaliar, se houver um no main.css */
+    display: block; /* Ocupa a largura total para ser um botão de ação principal */
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    margin-top: 1.5rem; /* Espaço acima do botão */
+}
+
+.form-avaliacao-container .btn:hover {
+    background-color: #e55c42; /* Um tom um pouco mais escuro no hover */
+    transform: translateY(-2px);
+}
+
+/* Estilos para a mensagem de que o usuário já avaliou */
+.aviso-login {
+    background-color: #fff3cd; /* Cor de fundo de alerta amarelo suave */
+    color: #664d03; /* Cor do texto mais escura */
+    padding: 1.2rem 1.5rem;
+    border-radius: 8px;
+    border: 1px solid #ffecb5; /* Borda sutil */
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.aviso-login p {
+    margin-bottom: 0; /* Remove margem padrão de parágrafo dentro do aviso */
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.aviso-login a {
+    color: #856404; /* Cor do link dentro do aviso */
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.aviso-login a:hover {
+    color: #000; /* Escurece o link no hover */
+}
+
+
+/* --- Estilos para o botão de exclusão da avaliação --- */
+/* Removendo o 't' extra de 'classt' */
+.btn-excluir {
+    background-color: #dc3545; /* Vermelho padrão para exclusão */
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 10px; /* Espaçamento da data */
+    display: inline-block; /* Para ficar ao lado ou abaixo da data */
+    transition: background-color 0.2s ease;
+}
+
+.btn-excluir:hover {
+    background-color: #c82333; /* Vermelho mais escuro no hover */
+}
+
+/* --- Estilos para o botão de exclusão da avaliação (pequeno) --- */
+.btn-excluir-pequeno {
+    background-color: #dc3545; /* Vermelho padrão para exclusão */
+    color: white;
+    padding: 4px 10px; /* Padding menor para um botão pequeno */
+    border-radius: 4px; /* Cantos levemente arredondados */
+    text-decoration: none; /* Remove sublinhado */
+    font-size: 0.85rem; /* Fonte pequena */
+    font-weight: 500;
+    margin-left: 10px; /* Espaço à esquerda para separar da data */
+    display: inline-block; /* Permite ficar na mesma linha da data e ter padding */
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    line-height: 1; /* Garante que o texto não adiciona altura extra */
+    vertical-align: middle; /* Alinha verticalmente com o texto ao lado */
+}
+
+.btn-excluir-pequeno:hover {
+    background-color: #c82333; /* Vermelho mais escuro no hover */
+    transform: translateY(-1px); /* Efeito sutil de levantar */
+}
+
+/* Se quiser que o botão fique em uma linha separada em telas muito pequenas, use um media query: */
+@media (max-width: 500px) {
+    .comentario .btn-excluir-pequeno {
+        display: block; /* Força o botão a ir para uma nova linha */
+        margin-left: 0; /* Remove a margem esquerda */
+        margin-top: 8px; /* Adiciona uma margem superior para separação */
+        width: fit-content; /* Ajusta a largura ao conteúdo */
+    }
+}

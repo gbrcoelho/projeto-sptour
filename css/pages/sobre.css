@@ -1,0 +1,183 @@
+body {
+  padding-top: 70px;
+  background-color: #f8f9fac5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; 
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+
+.sobre-container {
+  text-align: left;
+  padding: 40px 20px;
+  flex: 1;
+  margin-top: 30px;
+}
+
+.card-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 70px;
+}
+
+.card {
+  flex: 1 1 350px;
+  max-width: 700px;
+  display: flex;
+  background-color: #5e7392;
+  color: rgb(0, 0, 0);
+  border-radius: 20px;      /* bordas arredondadas em todos os cards */
+  padding: 20px;
+  position: relative;
+  overflow: hidden;         /* importante para respeitar os cantos */
+  transition: all 0.4s ease;
+  height: 200px;
+}
+
+.card:hover {
+  height: 300px;
+  transform: scale(1.02);
+  border-radius: 20px;      /* garante que no hover o arredondamento permaneça */
+}
+
+.card .hidden {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 20px 20px 20px 20px; /* arredonda o conteúdo extra na parte de baixo */
+  background-color: rgba(250, 249, 249, 0.26); /* opcional para destacar */
+}
+
+.card:hover .hidden {
+  opacity: 1;
+}
+
+.qm{
+  text-align: center;
+}
+
+.imagens-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px; /* espaço entre os cards */
+  margin-top: 50px;
+  flex-wrap: wrap; /* para ficar responsivo */
+}
+
+.imagem-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 170px;
+  text-align: center;
+  margin-bottom: 200px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.imagem-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%; /* deixa redonda */
+  object-fit: cover; /* para manter proporção da imagem */
+  margin-bottom: 10px;
+  border: 3px solid #121010; /* opcional: borda ao redor da imagem */
+}
+
+.imagem-card h2 {
+  font-size: 1.2rem;
+  margin: 0 0 6px 0;
+  color: #000000;
+}
+
+.imagem-card p {
+  font-size: 0.9rem;
+  color: #444;
+  margin: 0;
+}
+
+.borda{
+  height: 300px;
+  background-color: #444;
+}
+
+.direitos{
+  font-variant: white;
+  
+}
+.icon {
+  width: 40px;
+  height: 40px;
+}
+.footer {
+  background-color: #2C405E;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9rem;
+
+}
+.imagem-card:hover {
+  background-color: #5e7392;
+  transform: scale(1.05);
+  text-decoration-color: azure;
+  
+}
+@media (max-width: 992px) {
+  .container-restaurantes {
+      grid-template-columns: 1fr; /* Uma única coluna para mobile */
+      gap: 1.5rem; /* Espaçamento entre os elementos empilhados */
+  }
+
+  .filtros {
+      position: static; /* Remove sticky em telas menores */
+      top: auto;
+  }
+
+  .lista-resultados h1 {
+      text-align: center; /* Centraliza o título em telas menores */
+      padding-left: 0;
+  }
+
+  .grid-restaurantes {
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Ajusta o minmax para caber mais */
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-restaurantes {
+      grid-template-columns: 1fr; /* Um card por linha em telas muito pequenas */
+  }
+
+  .restaurant-card .card-content h3 {
+      font-size: 1.1rem; /* Ajusta tamanho do título do card */
+  }
+
+  .restaurant-card .card-info {
+      font-size: 0.85rem;
+      gap: 0.8rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .filtros h2 {
+      font-size: 1.8rem;
+  }
+  .filtros h3 {
+      font-size: 1rem;
+  }
+  .lista-resultados h1 {
+      font-size: 2rem;
+  }
+}
